@@ -134,9 +134,9 @@ It was a very nice run with beautiful landscape and good efforts during the clim
 
 ![Runner on a red dirt track heading towards the sea](./image-3.png)
 
-</div>
-
 ![Rocky shoreline with waves and a hazy coast behind](./whatsapp-image-2026-04-02-at-13-43-35.jpeg)
+
+</div>
 
 ## Take-aways
 

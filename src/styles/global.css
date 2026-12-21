@@ -307,6 +307,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; letter-spacing: 0.0
 .carousel { position: relative; margin: 2.25rem 0; --strip-h: clamp(15rem, 55vh, 24rem); }
 .prose .gallery {
   display: flex;
+  justify-content: safe center; /* a strip too short to fill the row sits in the middle */
   gap: 0.6rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
