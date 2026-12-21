@@ -1,0 +1,72 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/400-italic.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/barlow-condensed/800-italic.css';
+import '../styles/global.css';
+import Profiles from '../components/Profiles.astro';
+import Ridge from '../components/Ridge.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Transparent header that sits on top of a full-bleed hero. */
+  overlayHeader?: boolean;
+  /** Keep the page out of search engines (preview / lab pages). */
+  noindex?: boolean;
+}
+const { title, description = 'Trail running, ultras and adventures on foot.', image, overlayHeader = false, noindex = false } = Astro.props;
+const siteName = 'offtrail.run';
+const fullTitle = title ? `${title} – ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#16221c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  </head>
+  <body>
+    <header class:list={['site-header', { overlay: overlayHeader }]}>
+      <a class="logo" href="/" aria-label="offtrail.run home">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M2 27 12 9l5 8 4-5 9 15Z" fill="currentColor" /><path d="m12 9 2.6 4.2L12 12l-2.2 2.6Z" fill="var(--accent)" /></svg>
+        <span>off<b>trail</b>.run</span>
+      </a>
+      <nav>
+        <a href="/" class:list={{ active: path === '/' }}>Stories</a>
+        <a href="/races/" class:list={{ active: path.startsWith('/races') }}>Races</a>
+        <a href="/about/" class:list={{ active: path.startsWith('/about') }}>About</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <Ridge fill="var(--forest)" />
+      <div class="footer-inner topo">
+        <a class="logo" href="/"><span>off<b>trail</b>.run</span></a>
+        <p>Stories from the trails, the races and the long way round.</p>
+        <Profiles />
+        <p class="small">© {new Date().getFullYear()} Diogo Martins</p>
+      </div>
+    </footer>
+  </body>
+</html>

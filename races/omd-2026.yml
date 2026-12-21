@@ -1,0 +1,10 @@
+# Race plan for Oh Meu Deus 100M by UTMB (2026), from the race-strategy table in the post.
+# DNF at km ~50.5: the last entry marks where the race stopped; its planned time is interpolated
+# between Colmeal (5:06:42, km 42.6) and Fajão (7:29:48, km 60.6) at the planned pace.
+name: Oh Meu Deus 100M by UTMB
+output: public/tracks/omd-2026.json
+plan_distance_km: 163.2
+aid_stations:
+  - { name: Ribeira Cimeira, km: 22.7, planned: "2:54:02" }
+  - { name: Colmeal,         km: 42.6, planned: "5:06:42" }
+  - { name: "DNF (ambulance)", km: 50.5, planned: "6:09:30", dnf: true }

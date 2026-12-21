@@ -1,0 +1,12 @@
+# Multi-day trip map for the La Gomera post (scripts/trip_from_strava.py -> public/tracks/gr132.json).
+# Routes, distance, climb and time come from the recorded Strava activities (strava: activity id).
+name: GR132, day by day
+post: /hiking-the-gr132-in-la-gomera/
+days:
+  - { title: San Sebastián to Hermigua, anchor: day-1--san-sebastian-de-la-gomera-to-hermigua, strava: 17174568013, date: 2026-01-25, color: "#d7263d" }
+  - { title: Hermigua to Vallehermoso, anchor: day-2-hermigua-to-vallehermoso, strava: 17183938902, date: 2026-01-26, color: "#f46036" }
+  - { title: Vallehermoso to Playa Azul, anchor: day-3-vallehermoso-to-playa-azul, strava: 17195632416, date: 2026-01-27, color: "#d99a00" }
+  - { title: Playa Azul to Valle Gran Rey, anchor: day-4-playa-azul-to-valle-gran-rey, strava: 17208474989, date: 2026-01-28, color: "#00897b" }
+  - { title: Valle Gran Rey to Las Hayas, anchor: day-5-valle-gran-rey-to-las-hayas, strava: 17218976062, date: 2026-01-29, color: "#1b75d0" }
+  - { title: Las Hayas to Playa Santiago, anchor: day-6-las-hayas-to-playa-santiago, strava: 17228711068, date: 2026-01-30, color: "#6a3fc4" }
+  - { title: Playa Santiago to San Sebastián, anchor: day-7-playa-santiago-to-san-sebastian-de-la-gomera, strava: 17240999359, date: 2026-01-31, color: "#c2185b" }

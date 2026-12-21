@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Base title="Off route" description="This page doesn't exist.">
+  <section class="lost topo">
+    <p class="kicker"><span class="dot"></span>Error 404</p>
+    <h1>Lost on the trail?</h1>
+    <p>No markers here: this page doesn't exist, or it moved. Head back to the start, or pick up one of these stories.</p>
+    <a class="btn" href="/">Back to all stories</a>
+  </section>
+  <section class="stories">
+    <div class="card-grid">{posts.map((post) => <PostCard post={post} />)}</div>
+  </section>
+</Base>

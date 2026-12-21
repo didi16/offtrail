@@ -1,0 +1,51 @@
+# Nutrition plan for Oh Meu Deus 100M by UTMB (2026), from the race-strategy table.
+# Shown in a post with a paragraph that reads exactly:  [nutrition-plan: omd-2026]
+#
+# Course profile: races/profiles/omd-2026.json, made with
+#   pixi run python -I scripts/gpx_to_profile.py "OMD 160M.gpx" races/profiles/omd-2026.json 163.2
+
+name: Oh Meu Deus 100M by UTMB
+profile: races/profiles/omd-2026.json
+start: { name: Lousã, clock: "16:00" }
+target_gph: 80
+
+# Phases under the profile. "until" is the planned elapsed time when the phase ends
+# (here: sunset ~20:35 and sunrise ~06:40 in Lousã on 1 May); the last phase runs to the finish.
+phases:
+  - label: Afternoon
+    range: 16:00 – sunset
+    until: "4:35"
+    color: "#e9a23b"
+    note: Drink mix with varied flavours; grab watermelon at the aid stations.
+  - label: Night
+    range: sunset – sunrise
+    until: "14:40"
+    color: "#2b3a67"
+    note: "Add real food for the night: the KJ flask (beetroot, cacao, oats, avocado, honey)."
+  - label: Day two
+    range: sunrise – finish
+    color: "#6aa56b"
+    note: Back to the drink mix; Coke on the last section to the finish.
+
+# What you carry. g = carbs per item; icon: bottle, gel, pouch, flask or can.
+items:
+  mix:   { label: Drink mix, g: 80, icon: bottle, color: "#1e6fd9", water_l: 0.5 }
+  gel:   { label: Gel,       g: 22, icon: gel,    color: "#ff5a1f" }
+  baby:  { label: Baby food, g: 14, icon: pouch,  color: "#2e7d32" }
+  flask: { label: KJ flask,  g: 60, icon: flask,  color: "#8e3b5f" }
+  coke:  { label: Coke,      g: 52, icon: can,    color: "#b3261e" }
+
+# One entry per aid station: km and planned elapsed time on arrival, the climb and the fuel
+# for the section that ends there. drop = drop bag, crew = crew/assistance allowed.
+aid_stations:
+  - { name: Ribeira Cimeira,    km: 22.7,  dplus: 1523, arrive: "2:54:02",  fuel: { mix: 3 } }
+  - { name: Colmeal,            km: 42.6,  dplus: 831,  arrive: "5:06:42",  fuel: { mix: 2, baby: 1 } }
+  - { name: Fajão,              km: 60.6,  dplus: 968,  arrive: "7:29:48",  fuel: { mix: 2, gel: 1 }, drop: true, crew: true }
+  - { name: Malhada Chã,        km: 82.17, dplus: 1266, arrive: "10:53:38", fuel: { mix: 2, gel: 1, flask: 1 } }
+  - { name: Sobral São Miguel,  km: 91.2,  dplus: 322,  arrive: "12:13:15", fuel: { flask: 1, gel: 1, baby: 1 }, crew: true }
+  - { name: Teixeira,           km: 107.0, dplus: 708,  arrive: "14:35:11", fuel: { mix: 2, gel: 1 } }
+  - { name: Alvoco da Serra,    km: 120.0, dplus: 745,  arrive: "16:45:11", fuel: { mix: 2, gel: 1 }, crew: true }
+  - { name: Torre,              km: 128.8, dplus: 1256, arrive: "19:04:14", fuel: { mix: 2, gel: 1, baby: 1 } }
+  - { name: Loriga,             km: 139.8, dplus: 91,   arrive: "20:21:14", fuel: { mix: 1, gel: 1 }, drop: true, crew: true }
+  - { name: Lapa dos Pinheiros, km: 153.4, dplus: 690,  arrive: "22:44:15", fuel: { mix: 2, baby: 2 }, crew: true }
+  - { name: Seia,               km: 163.2, dplus: 324,  arrive: "24:12:17", fuel: { mix: 1, coke: 1 }, crew: true }

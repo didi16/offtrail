@@ -1,0 +1,23 @@
+[workspace]
+name = "offtrail"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+nodejs = ">=22"
+python = "3.12.*"
+requests = "*"
+beautifulsoup4 = "*"
+markdownify = "*"
+pillow = "*"
+pyyaml = "*"
+
+[tasks]
+install = "npm install"
+export-wordpress = "python -I scripts/wp_export.py"
+dev = "npx astro dev"
+build = "npx astro build"
+preview = "npx astro preview"
+
+[pypi-dependencies]
+fitdecode = ">=0.11.0, <0.12"

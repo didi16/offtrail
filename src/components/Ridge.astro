@@ -1,0 +1,9 @@
+---
+// Jagged mountain-ridge edge used to break sections. Fill = the colour of the section below.
+interface Props { fill?: string; flip?: boolean }
+const { fill = 'var(--paper)', flip = false } = Astro.props;
+---
+
+<svg class:list={['ridge', { flip }]} viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+  <path fill={fill} d="M0 90V62L70 44L120 58L190 24L240 42L300 14L345 30L430 10L480 38L525 32L590 64L650 40L700 48L760 12L800 28L850 22L925 54L970 42L1035 60L1080 32L1150 48L1205 24L1250 36L1310 60L1370 28L1410 36L1440 50V90Z" />
+</svg>

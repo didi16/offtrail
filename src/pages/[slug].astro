@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import Ridge from '../components/Ridge.astro';
+import PostCard from '../components/PostCard.astro';
+import { formatDate, getPosts, neighbours, readingMinutes, slugify, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // Posts share the top level with the other pages, so a post may not take one of their names.
+  const taken = new Set(['races', 'category', 'tag', 'tracks', 'lab', '404', ...(await getCollection('pages')).map((p) => p.id)]);
+  for (const post of posts) if (taken.has(post.id)) throw new Error(`Post folder "${post.id}" clashes with the page /${post.id}/: rename the folder.`);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: neighbours(posts, post) } }));
+}
+
+const { post, more } = Astro.props as { post: Post; more: Post[] };
+const { Content } = await render(post);
+const ogImage = post.data.cover ? (await getImage({ src: post.data.cover, width: 1200 })).src : undefined;
+---
+
+<Base title={post.data.title} description={post.data.description} image={ogImage} overlayHeader>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+  <header class="post-hero topo">
+    {post.data.cover && <Image src={post.data.cover} alt="" class="hero-bg" widths={[800, 1280, 1920]} sizes="100vw" loading="eager" />}
+    <div class="hero-content">
+      <p class="kicker">
+        <span class="dot"></span>
+        {post.data.categories.map((c, i) => <>{i > 0 && ' · '}<a href={`/category/${slugify(c)}/`}>{c}</a></>)}
+      </p>
+      <h1>{post.data.title}</h1>
+      <Stats stats={post.data.stats} size="lg" />
+      <p class="hero-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {readingMinutes(post)} min read</p>
+    </div>
+    <Ridge />
+  </header>
+  <article class="post">
+    <div class="prose">
+      <Content />
+    </div>
+    {post.data.tags.length > 0 && (
+      <footer class="tags">
+        {post.data.tags.map((t) => <a class="tag" href={`/tag/${slugify(t)}/`}>#{t}</a>)}
+      </footer>
+    )}
+  </article>
+  <section class="stories keep-reading" aria-labelledby="keep-reading">
+    <header class="section-head">
+      <p class="kicker">Back on the trail</p>
+      <h2 id="keep-reading">Keep reading</h2>
+    </header>
+    <div class="card-grid">{more.map((p) => <PostCard post={p} />)}</div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/gallery.ts';
+  import '../scripts/reading.ts';
+  import '../scripts/race-explorer.ts';
+  import '../scripts/trip-map.ts';
+</script>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, slugify, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // Group by URL slug so names differing only in case ("Blue Trail" / "blue trail") merge.
+  const names = new Map<string, string>();
+  for (const name of posts.flatMap((p) => p.data.tags)) if (!names.has(slugify(name))) names.set(slugify(name), name);
+  return [...names].map(([slug, name]) => ({
+    params: { tag: slug },
+    props: { name, posts: posts.filter((p) => p.data.tags.some((n) => slugify(n) === slug)) },
+  }));
+}
+
+const { name, posts } = Astro.props as { name: string; posts: Post[] };
+---
+
+<Base title={`#${name}`}>
+  <section class="stories listing">
+    <header class="section-head">
+      <p class="kicker">Tag</p>
+      <h1>#{name}</h1>
+    </header>
+    <div class="card-grid">{posts.map((post) => <PostCard post={post} />)}</div>
+  </section>
+</Base>

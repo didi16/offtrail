@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Stats from './Stats.astro';
+import { formatDate, postUrl, readingMinutes, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const [category] = post.data.categories;
+---
+
+<article class="card">
+  <a href={postUrl(post)}>
+    <div class="card-media">
+      {post.data.cover && <Image src={post.data.cover} alt="" width={720} layout="constrained" />}
+      {category && <span class="chip">{category}</span>}
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {readingMinutes(post)} min read</p>
+      <h3>{post.data.title}</h3>
+      <Stats stats={post.data.stats} />
+      <p>{post.data.description}</p>
+    </div>
+  </a>
+</article>

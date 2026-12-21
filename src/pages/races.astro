@@ -1,0 +1,108 @@
+---
+// Past and upcoming races, from races/races.yml.
+import fs from 'node:fs';
+import { parse } from 'yaml';
+import Base from '../layouts/Base.astro';
+
+interface Past { date: string; name: string; km: number; dplus: number; time: string; strava?: number; report?: string; result?: string; dnf?: boolean; note?: string; rank?: number; field?: number }
+interface Upcoming { date: string; name: string; km?: number; dplus?: number; link?: string; goal?: string }
+const data = parse(fs.readFileSync('races/races.yml', 'utf8')) as { past: Past[]; upcoming?: Upcoming[] };
+
+const today = new Date().toISOString().slice(0, 10);
+const past = [...data.past].sort((a, b) => b.date.localeCompare(a.date));
+const upcoming = (data.upcoming ?? []).filter((r) => r.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const byYear = Object.entries(Object.groupBy(past, (r) => r.date.slice(0, 4))).sort(([a], [b]) => b.localeCompare(a));
+
+const fmt = (n: number) => Math.round(n).toLocaleString('en-GB');
+const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const fullDay = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const kind = (r: { km?: number; dplus?: number }) => ((r.dplus ?? 0) / (r.km || 1) > 15 ? 'Trail' : 'Road');
+const isUltra = (r: { km?: number }) => (r.km ?? 0) > 43;
+const time = (t: string) => { const [h, m] = t.split(':'); return +h ? `${+h}h ${m}m` : `${+m}m ${t.split(':')[2]}s`; };
+const ordinal = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 >= 11 && n % 100 <= 13) || n % 10 > 3 ? 0 : n % 10]}`;
+// Overall place (all genders); with the field size also the share of finishers ahead, e.g. 'top 6%'.
+const topPct = (r: Past) => Math.max(1, Math.ceil((r.rank! / r.field!) * 100));
+const daysTo = (d: string) => Math.round((Date.parse(d) - Date.parse(today)) / 86400000);
+
+const finished = past.filter((r) => !r.dnf);
+const totals = [
+  [String(finished.length), 'Races finished'],
+  [fmt(past.reduce((s, r) => s + r.km, 0)), 'Km raced'],
+  [fmt(past.reduce((s, r) => s + r.dplus, 0)), 'Metres climbed'],
+  [String(finished.filter(isUltra).length), 'Ultras finished'],
+];
+---
+
+<Base title="Races" description="Every race I have run: results, times, race reports and Strava links, plus what is coming next.">
+  <header class="page-head rc-head">
+    <p class="kicker"><span class="dot"></span>offtrail.run</p>
+    <h1>Races</h1>
+  </header>
+  <article class="post">
+    <div class="prose">
+      <p class="rc-intro">Every race since I started running in 2024, from city marathons to 100 milers. Where I wrote about a race, the report is linked; every race links to its Strava activity.</p>
+      <div class="key-stats"><ul>{totals.map(([v, l]) => <li><strong>{v}</strong>{l}</li>)}</ul></div>
+
+      {upcoming.length > 0 && (
+        <section class="rc-section">
+          <h2 id="upcoming">Upcoming</h2>
+          <ul class="rc-upcoming">
+            {upcoming.map((r) => (
+              <li>
+                <p class="rc-when">{fullDay(r.date)}<span>in {daysTo(r.date)} days</span></p>
+                <p class="rc-name">{r.link ? <a href={r.link} target="_blank" rel="noopener">{r.name}</a> : r.name}</p>
+                <p class="rc-meta">
+                  {r.km && <span>{fmt(r.km)} km</span>}
+                  {r.dplus && <span>{fmt(r.dplus)} m D+</span>}
+                  <span class="rc-chip">{kind(r)}</span>{isUltra(r) && <span class="rc-chip rc-ultra">Ultra</span>}
+                </p>
+                {r.goal && <p class="rc-goal">Goal: {r.goal}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="rc-section">
+        <h2 id="past">Past races</h2>
+        {byYear.map(([year, races]) => (
+          <>
+            <h3 class="rc-year">{year}<span><b>{races!.length}</b> {races!.length === 1 ? 'race' : 'races'} · <b>{fmt(races!.reduce((s, r) => s + r.km, 0))}</b> km</span></h3>
+            <table class="rc-table">
+              <thead><tr><th>Date</th><th>Race</th><th>Km</th><th>D+</th><th>Time</th><th>Rank</th><th><span class="sr-only">Links</span></th></tr></thead>
+              <tbody>
+                {races!.map((r) => (
+                  <tr class:list={{ 'rc-dnf': r.dnf }}>
+                    <td class="rc-date">{day(r.date)}</td>
+                    <td class="rc-race">
+                      <strong>{r.name}</strong>
+                      <span class="rc-tags">
+                        <span class="rc-chip">{kind(r)}</span>
+                        {isUltra(r) && <span class="rc-chip rc-ultra">Ultra</span>}
+                        {r.result && <span class="rc-chip rc-result">{r.result}</span>}
+                        {r.dnf && <span class="rc-chip rc-dnfchip">DNF at km {fmt(r.km)}</span>}
+                      </span>
+                      {r.note && <small>{r.note}</small>}
+                    </td>
+                    <td class="rc-num" data-label="km">{r.km.toLocaleString('en-GB', { maximumFractionDigits: 1 })}</td>
+                    <td class="rc-num" data-label="D+">{fmt(r.dplus)} m</td>
+                    <td class="rc-num" data-label="time">{r.dnf ? '–' : time(r.time)}</td>
+                    <td class="rc-num rc-rank" data-label="rank">
+                      {r.dnf || !r.rank ? <span class="rc-none">–</span>
+                        : r.field ? <><b>{fmt(r.rank)}</b><span class="rc-of"> / {fmt(r.field)}</span><small>top {topPct(r)}%</small></>
+                        : <b>{ordinal(r.rank)}</b>}
+                    </td>
+                    <td class="rc-links">
+                      {r.report && <a class="rc-report" href={r.report}>Report</a>}
+                      {r.strava && <a class="rc-strava" href={`https://www.strava.com/activities/${r.strava}`} target="_blank" rel="noopener" aria-label={`${r.name} on Strava (opens in a new tab)`}>Strava</a>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        ))}
+      </section>
+    </div>
+  </article>
+</Base>

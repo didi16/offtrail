@@ -1,0 +1,7 @@
+# Schnalstal 52k (2026, the course shortened and changed the day before). Run without a plan,
+# so no planned times: the race explorer shows the map, profile, pace and heart rate only.
+name: Schnalstal 52k
+output: public/tracks/schnalstal-52k-2026.json
+plan_distance_km: 52.5
+aid_stations:
+  - { name: Finish, km: 52.5, finish: true }

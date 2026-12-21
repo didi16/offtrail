@@ -1,0 +1,10 @@
+# Race plan for the Schnalstal Vertical Kilometer (2026), from the treadmill simulation table in the post
+# (95% target pace, main set 1:12:19). The marks follow the three pacing blocks: the top before the
+# downhill, the bottom of the downhill, and the finish at Grawand.
+name: Schnalstal VK
+output: public/tracks/schnalstal-vk-2026.json
+plan_distance_km: 8.27
+aid_stations:
+  - { name: Top before the downhill, km: 5.20, planned: "0:45:36" }
+  - { name: Bottom of the downhill,  km: 6.15, planned: "0:51:47" }
+  - { name: Grawand (finish),        km: 8.27, planned: "1:12:19", finish: true }

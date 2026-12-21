@@ -1,0 +1,42 @@
+# Nutrition plan for Tenerife Blue Trail 110k (2026, cancelled), from the race-strategy table.
+# Shown in a post with a paragraph that reads exactly:  [nutrition-plan: tbt-2026]
+#
+# Course profile from the 2025 course GPX (107.0 km, stretched to the plan's 110.2 km):
+#   pixi run python -I scripts/gpx_to_profile.py Bluetrail_2025_..._Cristianos_....gpx races/profiles/tbt-2026.json 110.2
+# The table has no start time (so times are elapsed) and no D+ (so it comes from the profile).
+
+name: Tenerife Blue Trail 110k
+profile: races/profiles/tbt-2026.json
+start: { name: Playa de los Cristianos }
+target_gph: 80
+
+phases:
+  - label: Up to Teide
+    range: sea level – La Rambleta, 3,550 m
+    until_km: 60.7
+    color: "#c0703a"
+  - label: Down to the sea
+    range: La Rambleta – Puerto de la Cruz
+    color: "#2f7f9e"
+
+# 320M / 160M = Maurten drink mix 320 / 160 (500 ml each), SiS Go gel, 0.5 L Coke.
+items:
+  m320: { label: Maurten 320, g: 80, icon: bottle, color: "#1e6fd9", water_l: 0.5 }
+  m160: { label: Maurten 160, g: 40, icon: bottle, color: "#7fb3f0", water_l: 0.5 }
+  gel:  { label: Gel,         g: 22, icon: gel,    color: "#ff5a1f" }
+  coke: { label: Coke 0.5 L,  g: 52, icon: can,    color: "#b3261e" }
+  baby: { label: Baby food,   g: 12, icon: pouch,  color: "#2e7d32" }
+
+# split = planned time for the section ending at this aid station.
+aid_stations:
+  - { name: Chifoya + Ifonche,  km: 19.4,  split: "2:13:53", fuel: { m320: 1, gel: 1, coke: 1, baby: 2 } }
+  - { name: Vilaflor,           km: 33.3,  split: "1:52:00", fuel: { m320: 1, gel: 1, coke: 1, baby: 1 } }
+  - { name: Madre del Agua,     km: 37.8,  split: "0:41:17", fuel: { m160: 1, baby: 1 } }
+  - { name: Parador,            km: 50.3,  split: "1:53:00", fuel: { m320: 1, gel: 1, coke: 1, baby: 1 } }
+  - { name: Teide-La Rambleta,  km: 60.7,  split: "2:21:00", fuel: { m320: 1, gel: 3, coke: 1, baby: 2 } }
+  - { name: Portillo Alto,      km: 73.9,  split: "1:20:00", fuel: { m160: 1, gel: 3, coke: 1, baby: 2 } }
+  - { name: Picachos,           km: 81.6,  split: "0:51:45", fuel: { m160: 1, gel: 1 } }
+  - { name: Base del Asomadero, km: 93.0,  split: "1:21:00", fuel: { m160: 1, baby: 2, gel: 1 } }
+  - { name: Tigaiga,            km: 100.6, split: "1:30:00", fuel: { m160: 1, gel: 1, coke: 1 } }
+  - { name: Marítim,            km: 106.5, split: "0:53:41", fuel: { m160: 1, gel: 1, coke: 1 } }
+  - { name: Puerto de la Cruz,  km: 110.2, split: "0:26:41", fuel: { gel: 1, baby: 1 } }

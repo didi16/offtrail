@@ -1,0 +1,33 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Profiles from '../components/Profiles.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: CollectionEntry<'pages'> };
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title}>
+  <header class="page-head">
+    <p class="kicker"><span class="dot"></span>offtrail.run</p>
+    <h1>{page.data.title}</h1>
+  </header>
+  <article class="post">
+    <div class="prose"><Content /></div>
+    {page.id === 'about' && (
+      <section class="prose about-profiles">
+        <h2>Find me on the trails</h2>
+        <Profiles variant="cards" />
+      </section>
+    )}
+  </article>
+</Base>
+
+<script>
+  import '../scripts/gallery.ts';
+</script>

@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import Stats from '../components/Stats.astro';
+import Ridge from '../components/Ridge.astro';
+import Icon from '../components/Icon.astro';
+import { formatDate, getPosts, postUrl, readingMinutes } from '../lib/posts';
+
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+---
+
+<Base overlayHeader>
+  <section class="hero topo">
+    {latest.data.cover && (
+      <Image src={latest.data.cover} alt="" class="hero-bg" widths={[800, 1280, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    )}
+    <div class="hero-content">
+      <p class="kicker"><span class="dot"></span>Latest story · {latest.data.categories[0] ?? 'Blog'}</p>
+      <h1><a href={postUrl(latest)}>{latest.data.title}</a></h1>
+      <Stats stats={latest.data.stats} size="lg" />
+      <p class="hero-meta">{formatDate(latest.data.date)} · {readingMinutes(latest)} min read</p>
+      <a class="btn" href={postUrl(latest)}>Read the story <Icon name="arrow" /></a>
+    </div>
+    <Ridge />
+  </section>
+
+  <section class="stories">
+    <header class="section-head">
+      <p class="kicker">From the logbook</p>
+      <h2>More stories</h2>
+    </header>
+    <div class="card-grid feature-first">
+      {rest.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</Base>

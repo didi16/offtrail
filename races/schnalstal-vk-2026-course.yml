@@ -1,0 +1,49 @@
+# Schnalstal Vertical Kilometer (2026): the course charts in the post, drawn at build time.
+#   [course-plan: schnalstal-vk-2026 treadmill]  the treadmill simulation, over the real course profile
+#   [course-plan: schnalstal-vk-2026 pacing]     the course profile split into the three pacing blocks
+#
+# Profile from the race recording:
+#   pixi run python -I scripts/gpx_to_profile.py public/tracks/schnalstal-vk-2026.json races/profiles/schnalstal-vk-2026.json
+
+name: Schnalstal Vertical
+from: Kurzras
+to: Grawand
+profile: races/profiles/schnalstal-vk-2026.json
+climb: 1261            # m, as in the post's stat line (the 100 m profile smooths a little away)
+
+# From the treadmill table: [from km, to km, incline %, km/h, duration, at mark].
+# The build checks that every duration matches distance / speed and that the marks add up.
+treadmill:
+  subtitle: Final race prep · 95% target pace · 24 Jul
+  warmup: 20 min · 10 min @ 5% → 5 min @ 8% → 5 min @ 10% @ 4.31
+  cooldown: 10 min easy at 5%
+  total: Total with WU/CD ~1:42 · ~1,300 m D+
+  caps: Soft cap 170 · hard cap 175 · above 175 → slow. 6 days pre-race. If anything feels off — abort.
+  fuel: Gel pre + gel at ~40min + race electrolytes
+  segments:
+    - [0.00, 0.30, 6,   10.36, "1:44",  "1:44"]
+    - [0.30, 1.00, 15,  6.91,  "6:05",  "7:49"]
+    - [1.00, 1.30, 28,  5.34,  "3:22",  "11:11"]
+    - [1.30, 2.80, 15,  6.91,  "13:02", "24:13"]
+    - [2.80, 3.05, 27,  5.48,  "2:44",  "26:57"]
+    - [3.05, 4.10, 15,  6.91,  "9:07",  "36:04"]
+    - [4.10, 4.70, 8.5, 8.44,  "4:16",  "40:20"]
+    - [4.70, 5.20, 25,  5.70,  "5:16",  "45:36"]
+    - [5.20, 6.15, -3,  9.23,  "6:11",  "51:47"]
+    - [6.15, 6.95, 26,  5.48,  "8:46",  "60:33"]
+    - [6.95, 7.35, 16,  6.71,  "3:35",  "64:08"]
+    - [7.35, 7.85, 23,  5.90,  "5:05",  "69:13"]
+    - [7.85, 8.27, 11,  8.14,  "3:06",  "72:19"]
+
+# The three blocks of the pacing strategy, on the real course (km from the recording).
+pacing:
+  - { label: Before the downhill, to_km: 5.3 }
+  - { label: The downhill,        to_km: 6.0 }
+  - { label: Last uphill }
+
+# The two treadmill runs of the simulation, shown as cards linking to Strava:
+#   [course-plan: schnalstal-vk-2026 attempts]
+# time: as written in the post; date, km and avg_hr copied from the Strava activities.
+attempts:
+  - { time: 1h15min14sec, date: 2026-07-19, km: 8.01, avg_hr: 141, strava: 19372360052 }
+  - { time: 1h12min24sec, date: 2026-07-23, km: 8.28, avg_hr: 146, strava: 19427316981 }

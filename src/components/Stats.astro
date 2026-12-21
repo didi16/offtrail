@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import type { Post } from '../lib/posts';
+
+interface Props { stats: Post['data']['stats']; size?: 'sm' | 'lg' }
+const { stats, size = 'sm' } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+---
+
+{stats && (
+  <ul class:list={['stats', `stats-${size}`]}>
+    {stats.distance !== undefined && <li><Icon name="distance" /><strong>{fmt(stats.distance)}</strong><span>km</span></li>}
+    {stats.elevation !== undefined && <li><Icon name="elevation" /><strong>{fmt(stats.elevation)}</strong><span>m D+</span></li>}
+    {stats.time && <li><Icon name="time" /><strong>{stats.time}</strong></li>}
+    {stats.note && <li class="stat-note">{stats.note}</li>}
+  </ul>
+)}

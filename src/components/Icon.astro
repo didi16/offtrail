@@ -1,0 +1,9 @@
+---
+// Small line icons for stats; the paths live in src/lib/icons.mjs (also used by Markdown plugins).
+import { ICON_PATHS } from '../lib/icons.mjs';
+
+interface Props { name: keyof typeof ICON_PATHS; size?: number }
+const { name, size = 18 } = Astro.props;
+---
+
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICON_PATHS[name]} />

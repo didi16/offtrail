@@ -1,0 +1,38 @@
+# Nutrition plan for Ultra Trail Serra da Freita 100k (2026), from the race-strategy table.
+# Shown in a post with a paragraph that reads exactly:  [nutrition-plan: utsf-2026]
+#
+# Course profile from the race recording (no separate course GPX):
+#   pixi run python -I scripts/gpx_to_profile.py public/tracks/utsf-2026.json races/profiles/utsf-2026.json 101
+
+name: Ultra Trail Serra da Freita 100k
+profile: races/profiles/utsf-2026.json
+start: { name: Arouca, clock: "06:00" }
+target_gph: 80
+
+# Sunset in Arouca on 27 June is around 21:12, i.e. 15:12 after the start.
+phases:
+  - label: Day
+    range: 06:00 – sunset
+    until: "15:12"
+    color: "#e9a23b"
+    note: Mostly gels, with baby food back in every section to avoid palate fatigue.
+  - label: Night
+    range: sunset – finish
+    color: "#2b3a67"
+
+# g = carbs per item (these make every row of the table add up).
+items:
+  gel:     { label: Gel,      g: 45, icon: gel,   color: "#ff5a1f" }
+  organix: { label: Organix,  g: 15, icon: pouch, color: "#2e7d32" }
+  flask:   { label: KJ flask, g: 62, icon: flask, color: "#8e3b5f" }
+
+aid_stations:
+  - { name: Pedrógão,            km: 10,   dplus: 626,  arrive: "1:38",  fuel: { gel: 3, organix: 1 } }
+  - { name: Covelo de Paivó,     km: 24,   dplus: 867,  arrive: "4:04",  fuel: { gel: 5, organix: 1 } }
+  - { name: Janarde,             km: 33,   dplus: 827,  arrive: "5:34",  fuel: { gel: 3, organix: 1 } }
+  - { name: Regoufe,             km: 47.5, dplus: 1284, arrive: "8:22",  fuel: { gel: 5, organix: 1, flask: 1 } }
+  - { name: Póvoa Leiras,        km: 60,   dplus: 1057, arrive: "10:43", fuel: { gel: 4, organix: 1, flask: 1 } }
+  - { name: Vidoeiro,            km: 71,   dplus: 873,  arrive: "12:41", fuel: { gel: 4, organix: 1 } }
+  - { name: Lomba,               km: 80.5, dplus: 442,  arrive: "14:30", fuel: { gel: 3, organix: 1 } }
+  - { name: Albergaria da Serra, km: 88.5, dplus: 632,  arrive: "15:52", fuel: { gel: 3, organix: 1 } }
+  - { name: Arouca (finish),     km: 101,  dplus: 269,  arrive: "17:28", fuel: { gel: 3, organix: 1 } }

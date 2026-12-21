@@ -1,0 +1,39 @@
+# Races shown on /races/. Edit by hand: newest at the bottom is fine, the page sorts them.
+# past:     date, name, km, dplus (m), time (elapsed h:mm:ss), strava (activity id),
+#           report (link to a post or a section of one; optional), result (optional: shown as a badge),
+#           dnf: true (optional), note (optional, one short line),
+#           rank (optional: OVERALL place, all genders), field (optional: size of the field, finishers or participants)
+# upcoming: date, name, km, dplus, link (optional: race website), goal (optional)
+# Trail or road is worked out from the climb per km.
+
+upcoming: []
+#  - date: 2027-03-19
+#    name: Example Ultra 100k
+#    km: 100
+#    dplus: 5000
+#    link: https://example.com
+#    goal: Sub 15h
+
+past:
+  - { date: 2024-10-06, name: Maratona de Lisboa, km: 42.5, dplus: 156, time: "3:17:37", strava: 12589220634, rank: 442, field: 5692, report: /trail-running-2024/#lisbons-marathon }
+  - { date: 2024-11-17, name: Zevenheuvelenloop, km: 15.1, dplus: 134, time: "0:59:30", strava: 12921741468, rank: 1334, field: 23637, report: /trail-running-2024/#zevenheuvelnloop }
+  - { date: 2024-12-01, name: Utrecht Heuvelrug Ultra Trail 50k, km: 51.5, dplus: 425, time: "4:28:42", strava: 13023179284, rank: 3, field: 167, report: /trail-running-2024/#utrecht-heuvelrug-ultra-trail, result: "🥉 3rd" }
+  - { date: 2025-02-22, name: Ultra Trail Siberie, km: 102.7, dplus: 3075, time: "10:55:21", strava: 13696619192, rank: 1, field: 61, result: "🥇 1st" }
+  - { date: 2025-03-28, name: Ultra Trail do Marão, km: 118.4, dplus: 7045, time: "22:17:32", strava: 14028066774, rank: 50, field: 91 }
+  - { date: 2025-05-18, name: Utrecht Half Marathon, km: 21.3, dplus: 40, time: "1:27:09", strava: 14515873413, rank: 367 }
+  - { date: 2025-07-18, name: Walserweg 82k by UTMB, km: 89.1, dplus: 5627, time: "13:07:07", strava: 15159224278, rank: 68, field: 580 }
+  - { date: 2025-09-26, name: Nice 100M by UTMB, km: 159.4, dplus: 8813, time: "29:26:35", strava: 15956628881, rank: 114, field: 584 }
+  - { date: 2025-11-09, name: Gouda Half Marathon, km: 21.1, dplus: 36, time: "1:21:59", strava: 16404920655, rank: 43, field: 1966 }
+  - { date: 2025-11-16, name: Zevenheuvelenloop, km: 15.1, dplus: 136, time: "0:55:56", strava: 16475454653, rank: 653, field: 25762 }
+  - { date: 2025-12-27, name: São Silvestre de Lisboa, km: 10.1, dplus: 61, time: "0:36:19", strava: 16858621468, rank: 101, field: 10868 }
+  - { date: 2026-03-21, name: Tenerife Blue Trail 47k, km: 46.3, dplus: 2595, time: "5:29:53", strava: 17805118520, report: /tenerife-blue-trail-2026/, note: "The race was cancelled by storm Therese; we ran the 47k course on our own" }
+  - { date: 2026-04-12, name: Rotterdam Marathon, km: 42.7, dplus: 125, time: "3:02:16", strava: 18078559166, rank: 1236, field: 16400 }
+  - { date: 2026-05-01, name: 100M Oh Meu Deus by UTMB, km: 50.4, dplus: 2651, time: "6:31:14", strava: 18343808940, report: /100m-oh-meu-deus-by-utmb-dnf/, dnf: true }
+  - { date: 2026-05-31, name: Utrecht Half Marathon, km: 21.3, dplus: 37, time: "1:19:37", strava: 18725250029, rank: 79, field: 12566 }
+  - { date: 2026-06-27, name: Ultra Trail Serra da Freita 100k, km: 103.5, dplus: 6847, time: "23:25:33", strava: 19093341971, rank: 34, field: 115, report: /ultra-trail-serra-da-freita-100k/ }
+  - { date: 2026-07-30, name: Schnalstal VK, km: 8.1, dplus: 1261, time: "1:22:02", strava: 19530807026, rank: 17, field: 73, report: /schnalstal-vk-and-52k/#vk }
+  - { date: 2026-08-01, name: Schnalstal 52k, km: 52.5, dplus: 4657, time: "9:53:19", strava: 19555003934, rank: 15, field: 72, report: /schnalstal-vk-and-52k/#52k }
+  - { date: 2026-09-25, name: Adamello Ultra Trail, km: 171.2, dplus: 11954, time: "33:53:23", strava: 20340713573, rank: 14, field: 101 }
+  - { date: 2026-10-24, name: Grizzly 100, km: 100.0, dplus: 2636, time: "9:52:38", strava: 20713546309, rank: 8, field: 306 }
+  - { date: 2026-11-07, name: GTLC Winter 65k, km: 65.2, dplus: 2506, time: "6:14:19", strava: 20896091173, rank: 2, field: 201, result: "🥈 2nd" }
+  - { date: 2026-11-15, name: Zevenheuvelenloop, km: 15.1, dplus: 126, time: "0:53:45", strava: 20997511357, rank: 392, field: 24930 }

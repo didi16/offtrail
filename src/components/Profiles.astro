@@ -1,0 +1,25 @@
+---
+// Links to my runner profiles. variant="footer": small pills; variant="cards": bigger cards with a line of text.
+import { PROFILES } from '../data/profiles';
+
+interface Props { variant?: 'footer' | 'cards' }
+const { variant = 'footer' } = Astro.props;
+
+// Strava's own mark; ITRA and UTMB get plain line icons (a mountain and a medal), not their logos.
+const ICONS = {
+  strava: '<path fill="currentColor" stroke="none" d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>',
+  itra: '<path d="M3 20h18L14.5 7l-3.5 6-2-3z"/><path d="M14.5 7 16 4"/>',
+  utmb: '<circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/><path d="m12 13 .8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z" fill="currentColor" stroke="none"/>',
+};
+---
+
+<ul class={`profiles profiles-${variant}`}>
+  {PROFILES.map((p) => (
+    <li>
+      <a href={p.href} target="_blank" rel="noopener me" aria-label={`${p.label} profile (opens in a new tab)`}>
+        <svg class={`pf-icon pf-${p.key}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[p.key]} />
+        <span class="pf-text"><span class="pf-label">{p.label}</span>{variant === 'cards' && <span class="pf-blurb">{p.blurb}</span>}</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.pixi/
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc

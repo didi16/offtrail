@@ -1,0 +1,15 @@
+# Race plan for Ultra Trail Serra da Freita 100k (2026), from the race-strategy table in the post.
+# Used by scripts/fit_to_track.py to compare the plan with what the watch recorded.
+name: Ultra Trail Serra da Freita 100k
+output: public/tracks/utsf-2026.json
+plan_distance_km: 101
+aid_stations:              # km and elapsed time as planned (h:mm)
+  - { name: Pedrógão,            km: 10,   planned: "1:38" }
+  - { name: Covelo de Paivó,     km: 24,   planned: "4:04" }
+  - { name: Janarde,             km: 33,   planned: "5:34" }
+  - { name: Regoufe,             km: 47.5, planned: "8:22" }
+  - { name: Póvoa Leiras,        km: 60,   planned: "10:43" }
+  - { name: Vidoeiro,            km: 71,   planned: "12:41" }
+  - { name: Lomba,               km: 80.5, planned: "14:30" }
+  - { name: Albergaria da Serra, km: 88.5, planned: "15:52" }
+  - { name: Arouca (finish),     km: 101,  planned: "17:28", finish: true }
