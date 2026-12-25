@@ -23,6 +23,8 @@ const siteName = 'offtrail.run';
 const fullTitle = title ? `${title} – ${siteName}` : siteName;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+// GoatCounter site code: the dashboard lives at https://<code>.goatcounter.com
+const goatcounterCode = 'offtrail';
 ---
 
 <!doctype html>
@@ -43,6 +45,9 @@ const path = Astro.url.pathname;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {import.meta.env.PROD && (
+      <script is:inline data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+    )}
   </head>
   <body>
     <header class:list={['site-header', { overlay: overlayHeader }]}>
