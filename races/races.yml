@@ -37,3 +37,4 @@ past:
   - { date: 2026-10-24, name: Grizzly 100, km: 100.0, dplus: 2636, time: "9:52:38", strava: 20713546309, rank: 8, field: 306 }
   - { date: 2026-11-07, name: GTLC Winter 65k, km: 65.2, dplus: 2506, time: "6:14:19", strava: 20896091173, rank: 2, field: 201, result: "🥈 2nd" }
   - { date: 2026-11-15, name: Zevenheuvelenloop, km: 15.1, dplus: 126, time: "0:53:45", strava: 20997511357, rank: 392, field: 24930 }
+  - { date: 2026-12-26, name: São Silvestre de Lisboa, km: 10, dplus: 63, time: "0:34:25", strava: 21478599198, rank: 37, field: 10453 }
